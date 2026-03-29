@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+const workshopData = {
+  title: "Antenna & mmWave Technology Workshop",
+  subtitle: "Learn HFSS, 5G & Advanced Antenna Design",
+  date: "15 April 2026",
+  time: "10:00 AM - 4:00 PM",
+  venue: "SMVDU Campus",
+  fee: "₹500",
+  registerLink: "https://forms.gle/yourform",
+
+  topics: [
+    "Introduction to mmWave Technology",
+    "HFSS Simulation Basics",
+    "5G Antenna Design",
+    "Beamforming Techniques",
+    "Metamaterial Antennas"
+  ],
+
+  speakers: [
+    "Dr. XYZ (Antenna Expert)",
+    "Prof. ABC (Microwave Engineer)"
+  ]
+};
+</script>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- HERO -->
+<section class="bg-blue-900 text-white text-center py-16">
+  <h1 id="title" class="text-4xl font-bold"></h1>
+  <p id="subtitle" class="mt-4 text-lg"></p>
+  <a id="registerBtn" class="mt-6 inline-block bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold">
+    Register Now
+  </a>
+</section>
+
+<!-- DETAILS -->
+<section class="p-8 text-center">
+  <h2 class="text-2xl font-bold mb-4">Workshop Details</h2>
+  <p id="date"></p>
+  <p id="time"></p>
+  <p id="venue"></p>
+  <p id="fee" class="font-semibold"></p>
+</section>
+
+<!-- TOPICS -->
+<section class="p-8 bg-white">
+  <h2 class="text-2xl font-bold text-center mb-6">Topics Covered</h2>
+  <ul id="topics" class="max-w-xl mx-auto list-disc text-left"></ul>
+</section>
+
+<!-- SPEAKERS -->
+<section class="p-8 bg-gray-200">
+  <h2 class="text-2xl font-bold text-center mb-6">Speakers</h2>
+  <ul id="speakers" class="text-center"></ul>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-blue-900 text-white text-center py-4">
+  <p>© 2026 Workshop | All Rights Reserved</p>
+</footer>
+
+<script>
+// Fill Data
+document.getElementById("title").innerText = workshopData.title;
+document.getElementById("subtitle").innerText = workshopData.subtitle;
+document.getElementById("date").innerText = "Date: " + workshopData.date;
+document.getElementById("time").innerText = "Time: " + workshopData.time;
+document.getElementById("venue").innerText = "Venue: " + workshopData.venue;
+document.getElementById("fee").innerText = "Fee: " + workshopData.fee;
+document.getElementById("registerBtn").href = workshopData.registerLink;
+
+// Topics
+const topicList = document.getElementById("topics");
+workshopData.topics.forEach(t => {
+  let li = document.createElement("li");
+  li.innerText = t;
+  topicList.appendChild(li);
+});
+
+// Speakers
+const speakerList = document.getElementById("speakers");
+workshopData.speakers.forEach(s => {
+  let li = document.createElement("p");
+  li.innerText = s;
+  speakerList.appendChild(li);
+});
+</script>
+
+</body>
+</html>
